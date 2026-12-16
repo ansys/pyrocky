@@ -115,10 +115,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ansys-version: [261]
+        ansys-version: [271]
     env:
       ANSYSLMD_LICENSE_FILE: 1055@${{ secrets.LICENSE_SERVER }}
-      AWP_ROOT261: C:\\Program Files\\ANSYS Inc\\v261
+      AWP_ROOT271: C:\\Program Files\\ANSYS Inc\\v271
       # Windows TCP client authentication still doesn't support IPv6
       PYRO_PREFER_IP_VERSION: 4
 

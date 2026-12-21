@@ -115,11 +115,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # On branches, run tests only for the latest version.
-        ansys-version: ${{ fromJSON(github.ref == 'refs/heads/main' && '[251,252,261]' || '[261]') }}
+        ansys-version: [271]
     env:
       ANSYSLMD_LICENSE_FILE: 1055@${{ secrets.LICENSE_SERVER }}
-      AWP_ROOT261: C:\\Program Files\\ANSYS Inc\\v261
+      AWP_ROOT271: C:\\Program Files\\ANSYS Inc\\v271
       # Windows TCP client authentication still doesn't support IPv6
       PYRO_PREFER_IP_VERSION: 4
 
@@ -207,7 +206,6 @@ jobs:
           library-name: ${{ env.LIBRARY_NAME }}
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
 
-# Uncomment when ready to release
   release:
     name: Release project
     if: |

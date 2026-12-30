@@ -49,7 +49,7 @@ jobs:
       !contains(github.event.pull_request.labels.*.name, 'ci:skip')
     steps:
       - name: PyAnsys documentation style checks
-        uses: ansys/actions/doc-style@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
+        uses: ansys/actions/doc-style@61245769300cc64a7cafb5d93f9546a96128072a # v11.2.3
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -71,7 +71,7 @@ jobs:
             os: macos-latest
     steps:
       - name: Build wheelhouse and perform smoke test
-        uses: ansys/actions/build-wheelhouse@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
+        uses: ansys/actions/build-wheelhouse@61245769300cc64a7cafb5d93f9546a96128072a # v11.2.3
         with:
           library-name: ${{ env.LIBRARY_NAME }}
           operating-system: ${{ matrix.os }}
@@ -187,7 +187,7 @@ jobs:
 
     steps:
       - name: Build Documentation
-        uses: ansys/actions/doc-build@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
+        uses: ansys/actions/doc-build@61245769300cc64a7cafb5d93f9546a96128072a # v11.2.3
         with:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
           use-uv: true
@@ -202,7 +202,7 @@ jobs:
       !contains(github.event.pull_request.labels.*.name, 'ci:skip')
     steps:
       - name: Build library source and wheel artifacts
-        uses: ansys/actions/build-library@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
+        uses: ansys/actions/build-library@61245769300cc64a7cafb5d93f9546a96128072a # v11.2.3
         with:
           library-name: ${{ env.LIBRARY_NAME }}
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
@@ -234,7 +234,7 @@ jobs:
           skip-existing: false
 
       - name: Release to GitHub
-        uses: ansys/actions/release-github@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
+        uses: ansys/actions/release-github@61245769300cc64a7cafb5d93f9546a96128072a # v11.2.3
         with:
           library-name: ${{ env.LIBRARY_NAME }}
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -248,7 +248,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: docs_build
     steps:
-      - uses: ansys/actions/doc-deploy-dev@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
+      - uses: ansys/actions/doc-deploy-dev@61245769300cc64a7cafb5d93f9546a96128072a # v11.2.3
         with:
           cname: ${{ env.DOCUMENTATION_CNAME }}
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -266,7 +266,7 @@ jobs:
     needs: [release]
     steps:
       - name: Deploy the stable documentation
-        uses: ansys/actions/doc-deploy-stable@0d6b85c113763118d54066303e7fb187249b582a # v11.2.2
+        uses: ansys/actions/doc-deploy-stable@61245769300cc64a7cafb5d93f9546a96128072a # v11.2.3
         with:
           cname: ${{ env.DOCUMENTATION_CNAME }}
           token: ${{ secrets.GITHUB_TOKEN }}
